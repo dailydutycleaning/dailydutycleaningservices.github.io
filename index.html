@@ -310,100 +310,178 @@
         /*ticker*/
 
         /* Thanksgiving sale ticker – House Of Parties */
-.ticker {
-  --ticker-bg: #6e1a37;      /* cranberry */
-  --ticker-text: #fff6e5;    /* soft white */
-  --ticker-accent: #ffc233;  /* harvest gold */
-  --ticker-pill-text: #4a1024;
-  --ticker-speed: 28s;       /* lower = faster */
-
+/* Daily Duty Cleaning – Christmas promo ticker */
+.xmas-ticker {
+  --red-1: #8e1522;
+  --red-2: #b3202f;
+  --gold: #ffd45a;
+  --cream: #fff7e0;
+  --green: #0f6b3f;
+  position: relative;
+  display: flex;
+  align-items: center;
   width: 100%;
+  height: 50px;
   overflow: hidden;
-  background: var(--ticker-bg);
-  color: var(--ticker-text);
-  font-family: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
-  font-size: 1rem;
-  font-weight: 500;
-  line-height: 1;
-  border-bottom: 3px solid var(--ticker-accent);
+  box-sizing: border-box;
+  padding-top: 8px;
+  background: linear-gradient(90deg, var(--red-1), var(--red-2) 50%, var(--red-1));
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, #b8902f, #fff0a8, #b8902f) 1;
+  color: var(--cream);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+  z-index: 1000;
 }
 
-.ticker__track {
+/* string of twinkling lights along the top edge */
+.xmas-ticker__lights {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 18px;
+  pointer-events: none;
+  background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)) 0 2px / 100% 1px no-repeat;
+}
+.xmas-ticker__lights::before,
+.xmas-ticker__lights::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-size: 120px 18px;
+  animation: xmas-twinkle 1.8s ease-in-out infinite;
+}
+.xmas-ticker__lights::before {
+  background-image:
+    radial-gradient(circle at 12px 8px, #ff5a5a 0 3px, rgba(255,90,90,.45) 4px, transparent 9px),
+    radial-gradient(circle at 72px 8px, #ffd45a 0 3px, rgba(255,212,90,.45) 4px, transparent 9px);
+}
+.xmas-ticker__lights::after {
+  background-image:
+    radial-gradient(circle at 42px 8px, #46e08a 0 3px, rgba(70,224,138,.45) 4px, transparent 9px),
+    radial-gradient(circle at 102px 8px, #ffffff 0 3px, rgba(255,255,255,.45) 4px, transparent 9px);
+  animation-delay: .9s;
+}
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: .25; }
+}
+
+/* soft falling snow */
+.xmas-ticker__snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle, rgba(255,255,255,.85) 0 1.5px, transparent 2px),
+    radial-gradient(circle, rgba(255,255,255,.6) 0 1px, transparent 1.5px);
+  background-size: 90px 50px, 57px 50px;
+  background-position: 0 0, 20px 10px;
+  animation: xmas-snow 5s linear infinite;
+  opacity: .7;
+}
+@keyframes xmas-snow {
+  to { background-position: 14px 50px, 6px 60px; }
+}
+
+/* scrolling track (two identical lists = seamless loop) */
+.xmas-ticker__viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+}
+.xmas-ticker__track {
   display: flex;
   width: max-content;
-  animation: ticker-scroll var(--ticker-speed) linear infinite;
+  animation: xmas-scroll 38s linear infinite;
+  will-change: transform;
 }
-
-/* Pause on hover or keyboard focus so people can read and click */
-.ticker:hover .ticker__track,
-.ticker:focus-within .ticker__track {
-  animation-play-state: paused;
+.xmas-ticker:hover .xmas-ticker__track { animation-play-state: paused; }
+@keyframes xmas-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
 }
-
-.ticker__group {
+.xmas-ticker__list {
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  gap: 2.5rem;
-  padding: 0.8rem 1.25rem 0.8rem 0;
   margin: 0;
+  padding: 0;
   list-style: none;
 }
-
-.ticker__item {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
+.xmas-ticker__item {
+  position: relative;
   white-space: nowrap;
+  padding: 0 34px 0 0;
+  margin-right: 34px;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+}
+.xmas-ticker__item::after {           /* snowflake separator */
+  content: "\2744";
+  position: absolute;
+  right: -9px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #fff;
+  opacity: .85;
+  font-size: 14px;
+}
+.xmas-ticker__item strong {
+  color: var(--gold);
+  font-weight: 800;
+  text-shadow: 0 0 10px rgba(255,212,90,.55), 0 1px 2px rgba(0,0,0,.4);
 }
 
-.ticker__pill {
-  background: var(--ticker-accent);
-  color: var(--ticker-pill-text);
-  font-weight: 700;
-  padding: 0.35rem 0.8rem;
+/* call-to-action button */
+.xmas-ticker__cta {
+  position: relative;
+  flex: 0 0 auto;
+  margin: 0 14px 0 8px;
+  padding: 6px 16px;
   border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff, #ffeec2);
+  color: var(--green);
+  font-weight: 800;
+  font-size: 13.5px;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 2px 8px rgba(0,0,0,.35);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.xmas-ticker__cta::before {            /* fade scrolling text behind the button */
+  content: "";
+  position: absolute;
+  right: 100%;
+  top: -12px; bottom: -12px;
+  width: 36px;
+  background: linear-gradient(90deg, rgba(179,32,47,0), var(--red-2));
+  pointer-events: none;
+  display: none;
+}
+.xmas-ticker__cta:hover,
+.xmas-ticker__cta:focus-visible {
+  transform: translateY(-1px) scale(1.04);
+  box-shadow: 0 4px 12px rgba(0,0,0,.45), 0 0 12px rgba(255,212,90,.6);
+}
+.xmas-ticker__cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 640px) {
+  .xmas-ticker { height: 46px; font-size: 13.5px; }
+  .xmas-ticker__track { animation-duration: 30s; }
+  .xmas-ticker__cta { padding: 5px 12px; font-size: 12.5px; margin-right: 8px; }
 }
 
-.ticker__link {
-  color: var(--ticker-accent);
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.ticker__link:focus-visible {
-  outline: 2px solid var(--ticker-text);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-@keyframes ticker-scroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); } /* two identical groups = seamless loop */
-}
-
-/* Respect reduced-motion: stop scrolling, let the message wrap and stay readable */
 @media (prefers-reduced-motion: reduce) {
-  .ticker__track {
-    animation: none;
-    width: 100%;
-  }
-  .ticker__group[aria-hidden="true"] {
-    display: none;
-  }
-  .ticker__group {
-    flex-wrap: wrap;
-    justify-content: center;
-    padding: 0.8rem 1rem;
-  }
+  .xmas-ticker__track,
+  .xmas-ticker__lights::before,
+  .xmas-ticker__lights::after,
+  .xmas-ticker__snow { animation: none; }
+  .xmas-ticker__viewport { overflow-x: auto; }
 }
-
-@media (max-width: 600px) {
-  .ticker { font-size: 0.9rem; }
-  .ticker__group { gap: 1.75rem; }
-}
-
         /* About Section */
         .about-content {
             display: flex;
@@ -1376,26 +1454,33 @@
 <body>
     <!-- Header -->
     <header id="mainHeader">
-        <div class="ticker" role="region" aria-label="Thanksgiving cleaning sale announcement">
-  <div class="ticker__track">
 
-    <ul class="ticker__group">
-      <li class="ticker__item">🍂 <span>Happy Thanksgiving! Get your home sparkling for the holidays</span></li>
-      <li class="ticker__item"><span class="ticker__pill">30–40% OFF</span> <span>all cleaning services</span></li>
-      <li class="ticker__item">🦃 <span>Deep cleaning, kitchen &amp; bathroom, move-in/move-out</span></li>
-      <li class="ticker__item"><span>Book before Thanksgiving</li>
-    </ul>
+<!-- ===== Christmas ticker: paste this block at the top of your page (replace the Thanksgiving ticker) ===== -->
+<div class="xmas-ticker" role="region" aria-label="Christmas promotion">
+  <div class="xmas-ticker__snow" aria-hidden="true"></div>
+  <div class="xmas-ticker__lights" aria-hidden="true"></div>
 
-    <!-- Duplicate for a seamless loop (hidden from screen readers) -->
-    <ul class="ticker__group" aria-hidden="true">
-      <li class="ticker__item">🍂 <span>Happy Thanksgiving! Get your home sparkling for the holidays</span></li>
-      <li class="ticker__item"><span class="ticker__pill">30–40% OFF</span> <span>all cleaning services</span></li>
-      <li class="ticker__item">🦃 <span>Deep cleaning, kitchen &amp; bathroom, move-in/move-out</span></li>
-      <li class="ticker__item"><span>Book before Thanksgiving</span> <a class="ticker__link" href="/book" tabindex="-1">Book your cleaning</a></li>
-    </ul>
-
+  <div class="xmas-ticker__viewport">
+    <div class="xmas-ticker__track">
+      <ul class="xmas-ticker__list">
+        <li class="xmas-ticker__item">🎄 Merry Christmas from Daily Duty Cleaning!</li>
+        <li class="xmas-ticker__item">✨ <strong>30–40% OFF</strong> all cleaning services</li>
+        <li class="xmas-ticker__item">🎁 Deep cleaning, kitchen &amp; bathroom, move-in/move-out</li>
+        <li class="xmas-ticker__item">🏠 Get your home sparkling for the holidays – book before Christmas</li>
+      </ul>
+      <!-- identical copy for a seamless loop -->
+      <ul class="xmas-ticker__list" aria-hidden="true">
+        <li class="xmas-ticker__item">🎄 Merry Christmas from Daily Duty Cleaning!</li>
+        <li class="xmas-ticker__item">✨ <strong>30–40% OFF</strong> all cleaning services</li>
+        <li class="xmas-ticker__item">🎁 Deep cleaning, kitchen &amp; bathroom, move-in/move-out</li>
+        <li class="xmas-ticker__item">🏠 Get your home sparkling for the holidays – book before Christmas</li>
+      </ul>
+    </div>
   </div>
+
+  <a class="xmas-ticker__cta" href="https://dailydutycleaning.com/book">Book your cleaning</a>
 </div>
+<!-- ===== end ticker ===== -->
         <div class="header-container">
             <div class="logo">
                 <img src="house-cleaning.png"  alt="Daily Duty Cleaning Services Logo">
